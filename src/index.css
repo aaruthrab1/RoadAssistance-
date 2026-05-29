@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #050816;
+  --color-shell-bg: #020617;
+  --color-card: #0f172a;
+  --color-primary: #2563eb;
+  --color-emergency: #ef4444;
+  --color-accent: #14b8a6;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-surface-muted: rgba(255, 255, 255, 0.05);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Soft light theme — not harsh white */
+[data-theme="light"] {
+  --color-app-bg: #eef2f7;
+  --color-shell-bg: #e2e8f0;
+  --color-card: #f8fafc;
+  --color-primary: #2563eb;
+  --color-emergency: #dc2626;
+  --color-accent: #0d9488;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-surface-muted: rgba(15, 23, 42, 0.05);
+  --color-border-subtle: rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-shell-bg);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+/* Scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Leaflet — RoadSOS dark map */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #0f172a !important;
+}
+
+.leaflet-control-zoom a {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] .leaflet-container {
+  background: #e2e8f0 !important;
+}
+
+[data-theme="light"] .leaflet-control-zoom a {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="light"] .leaflet-control-attribution {
+  background: rgba(248, 250, 252, 0.92) !important;
+  color: #64748b !important;
+}
+
+[data-theme="light"] .leaflet-control-attribution a {
+  color: #64748b !important;
+}
+
+/* RoadSOS map markers */
+.roadsos-dest-pin svg {
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.roadsos-leaflet-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.roadsos-map-pin {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.roadsos-map-pin__svg {
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.roadsos-map-pin--selected {
+  animation: roadsos-pin-bounce 0.45s ease;
+}
+
+.roadsos-map-pin--selected .roadsos-map-pin__svg {
+  transform: scale(1.08);
+  transform-origin: center bottom;
+}
+
+.roadsos-map-pin:hover:not(.roadsos-map-pin--selected) .roadsos-map-pin__svg {
+  transform: scale(1.04);
+  transform-origin: center bottom;
+}
+
+@keyframes roadsos-pin-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+  70% {
+    transform: translateY(-2px);
+  }
+}
+
+.roadsos-user-location {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.roadsos-user-location__dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #4285f4;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.35);
+  z-index: 2;
+}
+
+.roadsos-user-location__pulse {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: rgba(66, 133, 244, 0.25);
+  animation: roadsos-user-pulse 2s ease-out infinite;
+  z-index: 1;
+}
+
+@keyframes roadsos-user-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.roadsos-map-callout {
+  animation: roadsos-callout-in 0.22s ease;
+}
+
+@keyframes roadsos-callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
